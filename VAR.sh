@@ -5,4 +5,5 @@ echo " NO OF VARIABLES PASSED THROUGH THE SCRIPT $#"
 
 echo "FIRST VARIABLE PASSED TO THE SCRIPT IS: $1"
 echo "SECOND VARIABLE PASSED TO THE SCRIPT IS: $2"
-echo "LAST VARIABLE: ${!#}"
+echo "Last argument: ${!#}"
+echo "script name is: $0"

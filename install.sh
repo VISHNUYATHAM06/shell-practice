@@ -7,17 +7,24 @@ if [ $USERID -ne 0 ]; then
     exit 1
 fi
 
+dnf list installed mysql
+
+if [ $? -eq 0 ]; then
+  echo "MYSQL IS ALREADY INSTALLED"
+
+else
 echo "installing MYSQL "
 dnf install mysql -y
 
-if [ $? -ne 0 ]; then
-    echo "MYSQL installation failed"
-    exit 1
-else
-    echo "MYSQL installation successful"
-fi
+    if [ $? -ne 0 ]; then
+        echo "MYSQL installation failed"
+        exit 1
+    else
+        echo "MYSQL installation successful" 
+    fi
 
-if [ $? -eq 0 ]; then
-    mysql --version
+    if [ $? -eq 0 ]; then
+        mysql --version
 
+    fi
 fi

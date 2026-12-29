@@ -20,7 +20,6 @@ dnf list installed mysql
 
 if [ $? -eq 0 ]; then
         echo "MYSQL IS ALREADY INSTALLED"
-    exit 1
 else
     echo "installing MYSQL "
 dnf install mysql -y

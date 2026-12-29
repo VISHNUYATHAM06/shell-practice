@@ -36,5 +36,4 @@ else
     echo "installing nginx "
 dnf install nginx -y
 VALIDATE nginx $?
-
 fi

@@ -10,7 +10,7 @@ echo "script name is: $0"
 echo "which directory : $PWD"
 echo "home directory : $HOME"
 echo "PID of the event: $$"
-sleep 50 &
+sleep 5 &
 echo "PID of the background process: $!"
 wait $!
 echo "line number of the script: $LINENO"

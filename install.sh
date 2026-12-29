@@ -9,11 +9,13 @@ fi
 
 dnf list installed mysql
 
-if [ $? -eq 0 ]; then
-  echo "MYSQL IS ALREADY INSTALLED"
-
+if
+    if [ $? -eq 0 ]; then
+        echo "MYSQL IS ALREADY INSTALLED"
+    else
+    echo "installing MYSQL "
 else
-echo "installing MYSQL "
+
 dnf install mysql -y
 
     if [ $? -ne 0 ]; then

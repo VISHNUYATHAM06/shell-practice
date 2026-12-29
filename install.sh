@@ -17,6 +17,7 @@ else
     echo "MYSQL installation successful"
 fi
 
-if [ $? -eq 0 ]; 
-mysql --version
+if [ $? -eq 0 ]; then
+    mysql --version
+
 fi

@@ -1,7 +1,7 @@
 #!/bin/bash
 
-$person1=vishnu
-$person2=prasad
+person1=vishnu
+person2=prasad
 
 echo "Hello, $person1 and $person2!"
 echo "$person1 : heyy $person2"

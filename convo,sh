@@ -1,0 +1,10 @@
+#!/bin/bash
+
+$person1=vishnu
+$person2=prasad
+
+echo "Hello, $person1 and $person2!"
+echo "$person1 : heyy $person2"
+echo "$person2 : heyy $person1 how are you? "
+echo "$person1 : im good, how do you do?"
+echo "$person2 : well im THOR bro , i am god of thunder"

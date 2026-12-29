@@ -7,6 +7,15 @@ if [ $USERID -ne 0 ]; then
     exit 1
 fi
 
+VALIDATE(){
+    if [ $2 -ne 0 ]; then
+        echo "installing $1 is failed"
+        exit 1
+    else
+        echo "installing $1 is ..... success"
+    fi
+}
+
 dnf list installed mysql
 
 if [ $? -eq 0 ]; then
@@ -14,18 +23,18 @@ if [ $? -eq 0 ]; then
     exit 1
 else
     echo "installing MYSQL "
-
 dnf install mysql -y
+VALIDATE MySQL $?
+fi
 
-    if [ $? -ne 0 ]; then
-        echo "MYSQL installation failed"
-        exit 1
-    else
-        echo "MYSQL installation successful" 
-    fi
+dnf list installed nginx
 
-    if [ $? -eq 0 ]; then
-        mysql --version
+if [ $? -eq 0 ]; then
+        echo "nginx IS ALREADY INSTALLED"
+    exit 1
+else
+    echo "installing nginx "
+dnf install nginx -y
+VALIDATE nginx $?
 
-    fi
 fi

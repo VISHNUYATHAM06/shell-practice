@@ -7,4 +7,4 @@ echo "name is $name"
 
 echo "please enter your password:"
 read -s password
-echo "password is $password"
+echo "password set successfully"

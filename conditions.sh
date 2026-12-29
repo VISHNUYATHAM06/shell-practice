@@ -7,6 +7,8 @@ if [ $NUMBER -gt 20 ]; then
 elif [ $NUMBER -eq 20 ]; then
     echo "Number is equal to 20"
 
-else
+elif [ $NUMBER -lt 20 ]; then
     echo "Number is less than or equal to 20"
+else
+    echo "Invalid input"
 fi

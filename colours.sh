@@ -33,6 +33,6 @@ do
     else 
     echo -e "$TIMESTAMP $B [INFO] $N INSTALLING $C $package $N"
     dnf install $package -y &>> $LOGS_FILE
-    VALIDATE $package $?
+    VALIDATE $C $package $N $?
     fi
 done

@@ -34,6 +34,6 @@ do
     else 
     echo -e "$TIMESTAMP $B [INFO] $R REMOVEING $N $package"]
     dnf remove $package -y &>> $LOGS_FILE
-    VALIDATE $C $package $N $?
+    VALIDATE $package $?
     fi
 done

@@ -28,13 +28,13 @@ dnf install mysql -y &>> $LOGS_FILE
 VALIDATE MySQL $?
 fi
 
-dnf list installed nginx
+dnf list installed nginx &>> $LOGS_FILE
 
 if [ $? -eq 0 ]; then
         echo "nginx IS ALREADY INSTALLED"
     exit 1
 else
     echo "installing nginx "
-dnf install nginx -y
+dnf install nginx -y &>> $LOGS_FILE
 VALIDATE nginx $?
 fi

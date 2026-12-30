@@ -2,8 +2,8 @@
 
 USERID=$(id -u)
 LOGS_DIR=/home/ec2-user/shell_logs
-LOGS_FILE="$LOG_DIR $0.logs"
-TIMESTAMP=$(date "%Y-%m-%d %H:%M:%S")
+LOGS_FILE="$LOG_DIR $0.log"
+TIMESTAMP=$(date "+%Y-%m-%d %H:%M:%S")
 
 R=\e[31m
 G=\e[32m
@@ -20,7 +20,7 @@ VALIDATE () {
     if [ $2 -eq 0 ]; then
     echo -e "$TIMESTAMP $B [INFO] $N $1 INSTALLATION IS .. $G SUCCESSFUL"
     else
-    echo -e "$TIMESTAMP $B [INFO] $R [ERROR] $1 $PACKAGE INSTALLATION IS .. $R FAILED"
+    echo -e "$TIMESTAMP $B [INFO] $R [ERROR] $1 INSTALLATION IS .. $R FAILED"
     fi
     }
 
@@ -32,6 +32,6 @@ do
     echo -e " $TIMESTAMP $B [INFO]$N ALREDAY INSTALLED ... $Y SKIPPING"
     else 
     dnf install $package -y &>> $LOGS_FILE
-    VALIADTE $package $?
+    VALIDATE $package $?
     fi
 done

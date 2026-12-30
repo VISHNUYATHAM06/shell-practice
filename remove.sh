@@ -20,7 +20,7 @@ VALIDATE () {
     if [ $2 -eq 0 ]; then
     echo -e "$TIMESTAMP $B [INFO] $N $1 $R REMOVEING $N IS .. $G SUCCESSFUL $N"
     else
-    echo -e "$TIMESTAMP $B [INFO] $R [ERROR] $1 $R REMOVEING IS .. $R FAILED $N"
+    echo -e "$TIMESTAMP $B [INFO] $R [ERROR] $1 $R REMOVEING IS .. $R UNSUCESSFULL $N"
     fi
     }
 
@@ -29,7 +29,7 @@ do
     echo -e "$TIMESTAMP $B [INFO] $N TRYING TO $R REMOVE $package $N"
     dnf  list installed $package &>> $LOGS_FILE
     if [ $? -ne 0 ]; then
-    echo -e " $TIMESTAMP $B [INFO]$N NOT DEPLOYED ... $Y SKIPPING $N"
+    echo -e " $TIMESTAMP $B [INFO]$N ALREADY REMOVED ... $Y SKIPPING $N"
     else 
     echo -e "$TIMESTAMP $B [INFO] $R REMOVEING $N $package"]
     dnf remove $package -y &>> $LOGS_FILE

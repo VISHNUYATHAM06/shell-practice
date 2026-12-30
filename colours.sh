@@ -20,7 +20,7 @@ VALIDATE () {
     if [ $2 -eq 0 ]; then
     echo -e "$TIMESTAMP $B [INFO] $N $1 INSTALLATION IS .. $G SUCCESSFUL $N"
     else
-    echo -e "$TIMESTAMP $B [INFO] $R [ERROR] $1 INSTALLATION IS .. $R FAILED $N"
+    echo -e "$TIMESTAMP $B [INFO] $R [ERROR] $N $1 INSTALLATION IS .. $R FAILED $N"
     fi
     }
 

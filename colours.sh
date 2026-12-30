@@ -10,7 +10,7 @@ G="\e[32m"
 Y="\e[33m"
 N="\e[0m"
 B="\e[34m"
-
+C="\e[36m"
 if [ $USERID -ne 0 ]; then
     echo -e "$TIMESTAMP PLEASE RUN THIS SCRIPT IN $R ROOT $N ACCESS $N"
     exit 1
@@ -26,12 +26,12 @@ VALIDATE () {
 
 for package in $@
 do 
-    echo -e "$TIMESTAMP $B [INFO] $N TRYING TO INSTALL $package "
+    echo -e "$TIMESTAMP $B [INFO] $N TRYING TO INSTALL $C $package "
     dnf  list installed $package &>> $LOGS_FILE
     if [ $? -eq 0 ]; then
     echo -e " $TIMESTAMP $B [INFO]$N ALREDAY INSTALLED ... $Y SKIPPING $N"
     else 
-    echo -e "$TIMESTAMP $B [INFO] $N INSTALLING $package"]
+    echo -e "$TIMESTAMP $B [INFO] $N INSTALLING $C $package"
     dnf install $package -y &>> $LOGS_FILE
     VALIDATE $package $?
     fi

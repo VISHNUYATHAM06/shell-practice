@@ -10,6 +10,7 @@ G="\e[32m"
 Y="\e[33m"
 N="\e[0m"
 B="\e[34m"
+C="\e[36m"
 
 if [ $USERID -ne 0 ]; then
     echo -e "$TIMESTAMP PLEASE RUN THIS SCRIPT IN $R ROOT $N ACCESS $N"
@@ -26,12 +27,12 @@ VALIDATE () {
 
 for package in $@
 do 
-    echo -e "$TIMESTAMP $B [INFO] $N TRYING TO $R REMOVE $package $N"
+    echo -e "$TIMESTAMP $B [INFO] $N TRYING TO $R REMOVE $C $package $N"
     dnf  list installed $package &>> $LOGS_FILE
     if [ $? -ne 0 ]; then
     echo -e " $TIMESTAMP $B [INFO]$N ALREADY REMOVED ... $Y SKIPPING $N"
     else 
-    echo -e "$TIMESTAMP $B [INFO] $R REMOVEING $N $package"]
+    echo -e "$TIMESTAMP $B [INFO] $R REMOVEING $N $C $package"]
     dnf remove $package -y &>> $LOGS_FILE
     VALIDATE $package $?
     fi

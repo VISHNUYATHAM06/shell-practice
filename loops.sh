@@ -15,7 +15,7 @@ VALIDATE() {
             echo "$TIMESTAMP [ERROR] Installing $1 is ... FAILED" | tee -a $LOGS_FILE
             exit 1
         else 
-            echo "$TIMESTAMP [INFO] Installing } $1 is ... SUCCESS " | tee -a $LOGS_FILE
+            echo "$TIMESTAMP [INFO] Installing $1 is ... SUCCESS " | tee -a $LOGS_FILE
         fi
 }
 

@@ -5,7 +5,7 @@ LOGS_DIR=/home/ec2-user/shell_logs
 LOGS_FILE="$LOGS_DIR/$0.log"
 TIMESTAMP=$(date "+%Y-%m-%d %H:%M:%S")
 
-if [ $USERID -ne 0]; then
+if [ $USERID -ne 0 ]; then
     echo "PLEASE RUN THIS SCRIPT WITH ROOT ACCESS"
     exit 1
 fi

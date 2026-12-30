@@ -26,7 +26,7 @@ VALIDATE () {
 
 for package in $@
 do 
-    echo -e "$TIMESTAMP $B [INFO] $N TRYING TO $R REMOVE $package "
+    echo -e "$TIMESTAMP $B [INFO] $N TRYING TO $R REMOVE $package $N"
     dnf  list installed $package &>> $LOGS_FILE
     if [ $? -ne 0 ]; then
     echo -e " $TIMESTAMP $B [INFO]$N NOT DEPLOYED ... $Y SKIPPING $N"

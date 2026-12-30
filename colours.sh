@@ -12,15 +12,15 @@ N="\e[0m"
 B="\e[34m"
 
 if [ $USERID -ne 0 ]; then
-    echo -e "$TIMESTAMP PLEASE RUN THIS SCRIPT IN $R ROOT $N ACCESS"
+    echo -e "$TIMESTAMP PLEASE RUN THIS SCRIPT IN $R ROOT $N ACCESS $N"
     exit 1
 fi
 
 VALIDATE () {
     if [ $2 -eq 0 ]; then
-    echo -e "$TIMESTAMP $B [INFO] $N $1 INSTALLATION IS .. $G SUCCESSFUL"
+    echo -e "$TIMESTAMP $B [INFO] $N $1 INSTALLATION IS .. $G SUCCESSFUL $N"
     else
-    echo -e "$TIMESTAMP $B [INFO] $R [ERROR] $1 INSTALLATION IS .. $R FAILED"
+    echo -e "$TIMESTAMP $B [INFO] $R [ERROR] $1 INSTALLATION IS .. $R FAILED $N"
     fi
     }
 
@@ -29,8 +29,9 @@ do
     echo -e "$TIMESTAMP $B [INFO] $N TRYING TO INSTALL $package "
     dnf  list installed $package &>> $LOGS_FILE
     if [ $? -eq 0 ]; then
-    echo -e " $TIMESTAMP $B [INFO]$N ALREDAY INSTALLED ... $Y SKIPPING"
+    echo -e " $TIMESTAMP $B [INFO]$N ALREDAY INSTALLED ... $Y SKIPPING $N"
     else 
+    echo -e "$TIMESTAMP $B [INFO] $N INSTALLING $package"]
     dnf install $package -y &>> $LOGS_FILE
     VALIDATE $package $?
     fi

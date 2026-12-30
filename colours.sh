@@ -5,11 +5,11 @@ LOGS_DIR=/home/ec2-user/shell_logs
 LOGS_FILE="$LOG_DIR $0.log"
 TIMESTAMP=$(date "+%Y-%m-%d %H:%M:%S")
 
-R=\e[31m
-G=\e[32m
-Y=\e[33m
-N=\e[0m
-B=\e[34m
+R="\e[31m"
+G="\e[32m"
+Y="\e[33m"
+N="\e[0m"
+B="\e[34m"
 
 if [ $USERID -ne 0 ]; then
     echo -e "$TIMESTAMP PLEASE RUN THIS SCRIPT IN $R ROOT $N ACCESS"

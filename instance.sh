@@ -31,9 +31,15 @@ read -r -p "ENTER INSTANCE TYPE: " it
 read -r -p "ENTER SECURITY GROUP NAME: " sg
 
 aws ec2 run-instances \
---image-id $ami
---instance-type $it \
---security-groups $sg \
---tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value= $name }]' \
+--image-id "$ami" \
+--instance-type "$it" \
+--security-groups "$sg" \
+--tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=$name}]" \
 --query 'Instances[0].InstanceId' \
 --output text
+
+if [ $? -eq 0 ]; then
+echo " SUCCESSFUL"
+else
+echo " FAILED "
+fi

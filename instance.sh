@@ -27,7 +27,7 @@ fi
 
 read -r -p "ENTER INSTANCE NAME: " name
 read -r -p "ENTER IMAGE ID ALONG AMI ID: " ami
-read -r -p "ENTER INSTANCE TYPE " : it
+read -r -p "ENTER INSTANCE TYPE: " it
 read -r -p "ENTER SECURITY GROUP NAME: " sg
 
 aws ec2 run-instance \

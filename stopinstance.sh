@@ -15,7 +15,7 @@ fi
 
 read -r -p "ENTER INSTANCE ID: " id
 
-aws ec2 stop-instances --instance-ids "$id" $>> $LOGS_FILE
+aws ec2 stop-instances --instance-ids "$id" &>> $LOGS_FILE
 
 if [ $? -eq 0 ]; then
 echo "INSTANCE STOPPED SUCCESSFULLY"

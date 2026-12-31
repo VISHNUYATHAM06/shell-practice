@@ -1,12 +1,11 @@
 #!/bin/bash
 
-TIMESTAMP= date "+%Y-%m-%d %H:%M:%S"
 R="\e[31m"
 Y="\e[33m"
 G="\e[32m"
 N="\e[0m"
 
-echo -e "$Y $TIMESTAMP $N"
+echo -e "$Y  date "+%Y-%m-%d %H:%M:%S" $N"
 df -h /
 free -h
 echo  -e " checking weather $G NGINX $N installed or not"

@@ -10,7 +10,7 @@ echo -e "$Y $TIMESTAMP $N"
 df -h /
 free -h
 echo  -e " checking weather $G NGINX $N installed or not"
-dnf list installed nginx
+dnf list installed nginx &>> /home/ec2-user/shell_logs/checklish.sh.log
 if [ $? -eq 0 ]; then
     echo -e "$G NGINX $N IS ALREADY INSTALLED "
 else

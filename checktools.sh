@@ -1,10 +1,10 @@
 #!/bin/bash
 
 TIMESTAMP= date "+%Y-%m-%d %H:%M:%S"
-R=\e"[31m"
-Y=\e"[33m"
-G=\e"[32m"
-N=\e"[0m"
+R="\e[31m"
+Y="\e[33m"
+G="\e[32m"
+N="\e[0m"
 
 echo -e "$Y $TIMESTAMP $N"
 df -h /
@@ -15,3 +15,4 @@ if [ $? -eq 0 ]; then
     echo -e "$G NGINX $N IS ALREADY INSTALLED "
 else
     echo -e "$G NGINX $N IS NOT $R INSTALLED "
+fi
